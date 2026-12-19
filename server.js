@@ -251,9 +251,9 @@ const server = http.createServer(async (req, res) => {
     if (p === "/api/public") return gui(res, 200, { meta: Object.fromEntries(meta), khoiTao: khoiTaoMo() });
 
     if (p === "/api/nap-dau" && req.method === "POST") {
-      const ma = process.env.PQG_MA_NAP || "";
+      const MA_NAP_BAM = "b5c2535df3f4bbb7809aed07d76917c7811480dfc4e9cbfd2a0cecae2ee4efbc"; // sha256 của mã nạp một lần
       const b = await docBody(req);
-      if (!ma || String(b.ma || "") !== ma) return gui(res, 403, { loi: "Sai mã nạp" });
+      if (sha(String(b.ma || "")) !== MA_NAP_BAM) return gui(res, 403, { loi: "Sai mã nạp" });
       if (col("nhanVien").size > 0) return gui(res, 409, { loi: "Đã có dữ liệu, không nạp đè" });
       try { await thayToanBo(b.duLieu, "nap-dau-api:" + (b.luc || "")); } catch (e) { return gui(res, 400, { loi: e.message }); }
       return gui(res, 200, { ok: true, nhanVien: col("nhanVien").size, ver });
