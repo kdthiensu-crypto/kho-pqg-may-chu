@@ -221,7 +221,7 @@ function nguoiDung(req) {
   if (!s || Date.now() - s.luc > PHIEN_HET_HAN_MS) return { token: t, u: null };
   return { token: t, u: nvById(s.nvId) };
 }
-const khoiTaoMo = () => col("nhanVien").size === 0;
+const khoiTaoMo = () => col("nhanVien").size === 0 && process.env.PQG_CHO_KHOI_TAO_MOI === "1";
 
 const sai = new Map(); // ip -> {n, luc}
 function biKhoa(ip) { const x = sai.get(ip); return x && x.n >= 20 && Date.now() - x.luc < 10 * 60 * 1000; }
