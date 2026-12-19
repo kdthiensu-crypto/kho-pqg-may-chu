@@ -250,6 +250,15 @@ const server = http.createServer(async (req, res) => {
 
     if (p === "/api/public") return gui(res, 200, { meta: Object.fromEntries(meta), khoiTao: khoiTaoMo() });
 
+    if (p === "/api/nap-dau" && req.method === "POST") {
+      const ma = process.env.PQG_MA_NAP || "";
+      const b = await docBody(req);
+      if (!ma || String(b.ma || "") !== ma) return gui(res, 403, { loi: "Sai mã nạp" });
+      if (col("nhanVien").size > 0) return gui(res, 409, { loi: "Đã có dữ liệu, không nạp đè" });
+      try { await thayToanBo(b.duLieu, "nap-dau-api:" + (b.luc || "")); } catch (e) { return gui(res, 400, { loi: e.message }); }
+      return gui(res, 200, { ok: true, nhanVien: col("nhanVien").size, ver });
+    }
+
     if (p === "/api/login" && req.method === "POST") {
       if (biKhoa(ip)) return gui(res, 429, { loi: "Nhập sai quá nhiều lần, thử lại sau 10 phút" });
       const b = await docBody(req);
