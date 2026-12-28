@@ -1,4 +1,4 @@
-// Máy chủ CHÀO · XONG · BÁO – Phú Quý Gia (bản 2)
+// Máy chủ CHÀO · XONG · CHỦ ĐỘNG – Phú Quý Gia (bản 2)
 // Lưu dữ liệu trong PostgreSQL ở các bảng pqg2_* (không đụng tới bảng của bản cũ).
 "use strict";
 const http = require("http");
